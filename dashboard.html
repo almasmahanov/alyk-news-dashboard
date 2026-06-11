@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дашборд новостей — Халык Банк</title>
+<style>
+  :root {
+    --primary: #1B5E3B;
+    --nim-bg: #FFF3E0;
+    --nim-text: #8B5000;
+    --credit-bg: #E8F5ED;
+    --credit-text: #1B5E3B;
+    --positive: #1B5E3B;
+    --negative: #C62828;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F4F6F5;
+    margin: 0;
+    padding: 24px;
+    color: #1f2a24;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    color: var(--primary);
+    font-size: 24px;
+    margin: 0;
+  }
+  .digest-date {
+    font-size: 14px;
+    color: #5a6b62;
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn.secondary {
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #eef1ef;
+    font-size: 14px;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .rank {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary);
+    width: 32px;
+  }
+  .news-cell { max-width: 280px; }
+  .news-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .crit-bar-track {
+    height: 5px;
+    width: 100%;
+    background: #e6ece8;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .crit-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+  }
+  .source-name { font-weight: 600; }
+  .source-type { display: block; font-size: 12px; color: #7a8a82; margin-top: 2px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge.nim { background: var(--nim-bg); color: var(--nim-text); }
+  .badge.credit { background: var(--credit-bg); color: var(--credit-text); }
+  .direction { font-weight: 700; }
+  .direction.up { color: var(--positive); }
+  .direction.down { color: var(--negative); }
+  .direction.neutral { color: #7a8a82; }
+  .driver-code {
+    display: inline-block;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    background: #f0f3f1;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #3a4a42;
+  }
+  .why-cell { max-width: 320px; line-height: 1.5; font-size: 13px; }
+  footer {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #8a9a92;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Ежедневный дашборд новостей — Халык Банк</h1>
+    <div class="digest-date">Дайджест сформирован: <strong>11 июня 2026</strong> (горизонт — последние 72 часа)</div>
+  </header>
+
+  <div class="actions">
+    <button class="btn" onclick="alert('Запрос актуального дайджеста за последние 72 часа...')">Обновить</button>
+    <button class="btn secondary" onclick="alert('Детальный разбор новости #1: механизм влияния на NIM, количественная оценка, рекомендуемые действия.')">Разобрать #1 подробно</button>
+    <button class="btn secondary" onclick="alert('Формирование сводного прогноза изменения NIM и кредитного портфеля на квартал...')">Прогноз на квартал</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Новость</th>
+        <th>Источник</th>
+        <th>Метрика</th>
+        <th>Драйвер NIM</th>
+        <th>Почему критично</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="rank">1</td>
+        <td class="news-cell">
+          <div class="news-title">НБК впервые за два года снизил базовую ставку с 18% до 17% годовых (коридор ±1 п.п.)</div>
+          <div class="crit-bar-track"><div class="crit-bar-fill" style="width:100%"></div></div>
+        </td>
+        <td>
+          <span class="source-name">Нацбанк РК</span>
+          <span class="source-type">Регулятор, первичный источник</span>
+        </td>
+        <td><span class="badge nim">NIM</span></td>
+        <td><span class="driver-code">base_rate</span></td>
+        <td class="why-cell">
+          <span class="direction up">↑ рост NIM (краткосрочно)</span><br>
+          5 июня Комитет по ДКП снизил базовую ставку с 18% до 17% — стоимость тенгового фондирования банков снижается быстрее, чем переоценивается доходность кредитного портфеля. Для Халыка это может временно расширить NIM на 10–20 б.п. до завершения цикла переоценки активов.
+        </td>
+      </tr>
+      <tr>
+        <td class="rank">2</td>
+        <td class="news-cell">
+          <div class="news-title">Годовая инфляция замедлилась до 10,4% в мае — минимум с марта 2025 года</div>
+          <div class="crit-bar-track"><div class="crit-bar-fill" style="width:85%"></div></div>
+        </td>
+        <td>
+          <span class="source-name">Нацбанк РК</span>
+          <span class="source-type">Регулятор, первичный источник</span>
+        </td>
+        <td><span class="badge nim">NIM</span></td>
+        <td><span class="driver-code">inflation</span></td>
+        <td class="why-cell">
+          <span class="direction neutral">→ сигнал дальнейшего смягчения ДКП</span><br>
+          Инфляция снизилась до 10,4% (с 10,6% в апреле), что усиливает ожидания дальнейшего снижения базовой ставки на заседании 24 июля. Продолжение тренда будет давить на доходность новых выдач кредитов в течение 2026 года, сужая запас прочности по NIM.
+        </td>
+      </tr>
+      <tr>
+        <td class="rank">3</td>
+        <td class="news-cell">
+          <div class="news-title">Kaspi, Bereke и ForteBank начали снижать ставки по депозитам (с 18,3–18,4%) вслед за базовой ставкой</div>
+          <div class="crit-bar-track"><div class="crit-bar-fill" style="width:70%"></div></div>
+        </td>
+        <td>
+          <span class="source-name">Kursiv.media</span>
+          <span class="source-type">Деловое СМИ</span>
+        </td>
+        <td><span class="badge nim">NIM</span></td>
+        <td><span class="driver-code">deposit_rates</span></td>
+        <td class="why-cell">
+          <span class="direction up">↑ рост NIM (снижение стоимости пассивов)</span><br>
+          Конкуренты начали пересматривать тарифные сетки вниз на 50–100 б.п. вслед за снижением базовой ставки до 17%. Это позволяет Халыку синхронно снизить стоимость депозитов без потери доли рынка, поддерживая маржу.
+        </td>
+      </tr>
+      <tr>
+        <td class="rank">4</td>
+        <td class="news-cell">
+          <div class="news-title">КФГД: 42% тенговых депозитов населения в апреле прошло через автопролонгацию по старым высоким ставкам</div>
+          <div class="crit-bar-track"><div class="crit-bar-fill" style="width:55%"></div></div>
+        </td>
+        <td>
+          <span class="source-name">КФГД</span>
+          <span class="source-type">Регулятор, первичный источник</span>
+        </td>
+        <td><span class="badge nim">NIM</span></td>
+        <td><span class="driver-code">kfgd</span></td>
+        <td class="why-cell">
+          <span class="direction down">↓ риск роста стоимости фондирования</span><br>
+          КФГД сообщил, что 42% объёма привлечения тенговых депозитов в апреле пришлось на пролонгацию по ставкам ~18%+, и рекомендовал вкладчикам переоткрывать вклады. Если значительная часть пассивов Халыка пролонгируется по старым высоким ставкам до их снижения, расширение NIM отложится на 1–2 квартала.
+        </td>
+      </tr>
+      <tr>
+        <td class="rank">5</td>
+        <td class="news-cell">
+          <div class="news-title">НБК и АРРФР приняли совместное постановление о предельных значениях ГЭСВ по займам и микрокредитам</div>
+          <div class="crit-bar-track"><div class="crit-bar-fill" style="width:40%"></div></div>
+        </td>
+        <td>
+          <span class="source-name">Нацбанк РК</span>
+          <span class="source-type">Регулятор, первичный источник</span>
+        </td>
+        <td><span class="badge credit">Кредитный портфель</span></td>
+        <td><span class="driver-code">—</span></td>
+        <td class="why-cell">
+          <span class="direction down">↓ ограничение роста доходности портфеля</span><br>
+          Новое постановление ужесточает предельные значения годовой эффективной ставки вознаграждения (ГЭСВ) по займам и микрокредитам — ключевое макропруденциальное ограничение из п. 4.2 PRD. Для Халыка это сужает доходность розничного необеспеченного кредитования и потребует пересмотра продуктовой линейки.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Источники: nationalbank.kz, kdif.kz, kz.kursiv.media · Горизонт поиска: 72 часа · NFR-04: время загрузки ≤ 30 сек
+  </footer>
+</div>
+</body>
+</html>
